@@ -1,334 +1,454 @@
 <!DOCTYPE html>
 <html lang="ar" dir="rtl">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>عبدالرحمن مشتاق | مطور أعمال رقمية</title>
-  <meta name="description" content="مطور أعمال رقمية، متخصص في بناء حلول الذكاء الاصطناعي وأتمتة العمليات لمختلف القطاعات والمؤسسات." />
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@300;400;500;700;800&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css" />
-  <link rel="stylesheet" href="./style.css" />
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+<meta name="theme-color" content="#1a1a1a" />
+<title>عبدالرحمن مشتاق فياض | معرض الأعمال</title>
+<meta name="description" content="مطور برمجيات وحلول رقمية — تطبيقات ومنصات متكاملة وأتمتة وذكاء اصطناعي وفق رؤية السعودية 2030" />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Amiri:ital,wght@0,300;0,400;1,300;1,400&family=IBM+Plex+Sans+Arabic:wght@200;300;400;500&family=Playfair+Display:ital,wght@0,300;1,300&display=swap" rel="stylesheet" />
+<link rel="stylesheet" href="styles.css?v=5" />
+<script type="importmap">
+{ "imports": { "three": "https://unpkg.com/three@0.160.0/build/three.module.js" } }
+</script>
 </head>
 <body>
+<div class="noise-overlay" aria-hidden="true"></div>
+<div class="cursor-dot" id="cursorDot" aria-hidden="true"></div>
+<div class="cursor-ring" id="cursorRing" aria-hidden="true"></div>
 
-  <!-- ====== Navbar ====== -->
-  <header class="navbar" id="navbar">
-    <nav class="container navbar-inner">
-      <a href="#hero" class="logo">
-        <i class="fas fa-code logo-icon"></i>
-      </a>
-      <ul class="nav-links" id="navLinks">
-        <li><a href="#hero" onclick="closeMenu()">الرئيسية</a></li>
-        <li><a href="#about" onclick="closeMenu()">من أنا</a></li>
-        <li><a href="#skills" onclick="closeMenu()">المهارات</a></li>
-        <li><a href="#design" onclick="closeMenu()">أعمالي</a></li>
-        <li><a href="#contact" onclick="closeMenu()">تواصل</a></li>
-      </ul>
-      <button class="theme-toggle" id="themeToggle" aria-label="تبديل الوضع">
-        <i class="fas fa-moon"></i>
-      </button>
-      <button class="menu-toggle" id="menuToggle" aria-label="القائمة">
-        <i class="fas fa-bars"></i>
-      </button>
-    </nav>
-  </header>
-
-  <!-- ====== Hero ====== -->
-  <section class="hero" id="hero">
-    <div class="hero-bg"></div>
-    <div class="container hero-content">
-      <div class="hero-badge">متاح للفرص الوظيفية والاستشارية</div>
-      <h1 class="hero-title">مرحباً، أنا <span class="hero-name">عبدالرحمن مشتاق</span></h1>
-      <p class="hero-tagline">مطور أعمال رقمية | متخصص في حلول الذكاء الاصطناعي وأتمتة العمليات</p>
-      <p class="hero-desc">أبني حلولاً رقمية متكاملة تجمع بين البرمجيات المتطورة والبنية التحتية السحابية، وأحوّل الأفكار الطموحة إلى منتجات جاهزة للإنتاج تقود التحول الرقمي وتحقق النمو المستدام.</p>
-      <div class="hero-buttons">
-        <a href="./images/resume.pdf" class="btn btn-primary" download="resume.pdf">
-          <i class="fas fa-download"></i> تحميل السيرة الذاتية
-        </a>
-        <a href="#contact" class="btn btn-secondary">تواصل معي</a>
-      </div>
-      <div class="hero-social">
-        <a href="https://github.com/dya111" target="_blank" class="social-icon" aria-label="GitHub">
-          <i class="fab fa-github"></i>
-        </a>
-        <a href="https://www.linkedin.com/in/%D8%B9%D8%A8%D8%AF%D8%A7%D9%84%D8%B1%D8%AD%D9%85%D9%86-%D9%85%D8%B4%D8%AA%D8%A7%D9%82-688807420/?skipRedirect=true" target="_blank" class="social-icon" aria-label="LinkedIn">
-          <i class="fab fa-linkedin-in"></i>
-        </a>
-        <a href="mailto:a5abood5fd@gmail.com" class="social-icon" aria-label="البريد">
-          <i class="fas fa-envelope"></i>
-        </a>
-      </div>
-    </div>
-    <a href="#about" class="scroll-down">
-      <span class="scroll-dot"></span>
+<!-- شريط علوي -->
+<header class="site-header" id="siteHeader">
+  <nav class="nav" aria-label="التنقل الرئيسي" data-i18n-aria="navAria">
+    <a href="#" class="logo" id="logoTop" data-cursor-hover>
+      <span class="logo-text" data-i18n="logo">معرض الأعمال</span>
     </a>
+    <ul class="nav-links">
+      <li><button class="nav-link" data-target="#about" data-cursor-hover data-i18n="navAbout">من أنا</button></li>
+      <li><button class="nav-link" data-target="#works" data-cursor-hover data-i18n="navWorks">مشاريعي</button></li>
+      <li><button class="nav-link" data-target="#skills" data-cursor-hover data-i18n="navSkills">المهارات</button></li>
+      <li><button class="nav-link" data-target="#contact" data-cursor-hover data-i18n="navContact">التواصل</button></li>
+    </ul>
+    <button class="lang-btn" id="langToggle" data-cursor-hover aria-label="Switch to English">EN</button>
+    <div class="status" aria-label="الحالة">
+      <span class="status-text" data-i18n="status">مستعد لتنفيذ مشروعك القادم أو الانضمام لفريق عملك</span>
+      <span class="status-dot" aria-hidden="true"></span>
+    </div>
+    <button class="menu-btn" id="menuBtn" aria-label="فتح القائمة" data-i18n-aria="menuAria" aria-expanded="false">
+      <span></span><span></span><span></span>
+    </button>
+  </nav>
+</header>
+
+<div class="mobile-menu" id="mobileMenu">
+  <nav aria-label="قائمة الجوال" data-i18n-aria="mobAria">
+    <a href="#about" data-target="#about" data-i18n="navAbout">من أنا</a>
+    <a href="#works" data-target="#works" data-i18n="navWorks">مشاريعي</a>
+    <a href="#skills" data-target="#skills" data-i18n="navSkills">المهارات</a>
+    <a href="#contact" data-target="#contact" data-i18n="navContact">التواصل</a>
+    <div class="mobile-status">
+      <span class="ping-wrap" aria-hidden="true"><span class="ping"></span><span class="ping-dot"></span></span>
+      <span class="status-text" data-i18n="status">مستعد لتنفيذ مشروعك القادم أو الانضمام لفريق عملك</span>
+    </div>
+  </nav>
+</div>
+
+<main>
+  <!-- البطل -->
+  <section class="hero" id="hero" aria-label="المقدمة" data-i18n-aria="heroAria">
+    <div class="sphere-bg" aria-hidden="true">
+      <div class="sphere-fallback" id="sphereFallback"><div></div></div>
+      <canvas id="sphereCanvas"></canvas>
+    </div>
+    <div class="hero-inner" id="heroInner">
+      <div class="hero-top">
+        <h2 class="hero-title"><span data-i18n="heroTop1">مطور</span><br /><span class="italic" data-i18n="heroTop2">البرمجيات</span></h2>
+      </div>
+      <div class="hero-center">
+        <a class="btn-init" href="cv.pdf" download="CV-Abdulrahman-Mushtaq.pdf" data-cursor-hover data-i18n="cvBtn">تحميل السيرة الذاتية</a>
+      </div>
+      <div class="hero-bottom">
+        <h2 class="hero-title"><span data-i18n="heroBottom1">الحلول الرقمية</span><br /><span class="italic" data-i18n="heroBottom2">والذكاء الاصطناعي</span></h2>
+      </div>
+    </div>
+    <div class="scroll-ind" aria-hidden="true">
+      <span data-i18n="scroll">مرر</span>
+      <div class="line"></div>
+    </div>
   </section>
 
-  <!-- ====== About ====== -->
-  <section class="section about" id="about">
-    <div class="container">
-      <div class="section-header">
-        <h2 class="section-title">من أنا</h2>
-        <p class="section-subtitle">شغوف بتحويل المشكلات المعقدة إلى حلول أنيقة وقابلة للتطوير</p>
-        <div class="section-line"></div>
+  <!-- الفاصل -->
+  <div class="section-blend" aria-hidden="true"><div class="top"></div><div class="bottom"></div></div>
+
+  <!-- من أنا -->
+  <section class="about" id="about" aria-label="من أنا" data-i18n-aria="aboutAria">
+    <div class="about-head reveal">
+      <h2 class="section-subtitle" data-i18n="aboutTitle">من أنا</h2>
+      <p class="about-bio" data-i18n-html="bio"><strong>مطور برمجيات وحلول رقمية | Full-Stack & Automation Developer</strong><br />أبني تطبيقات ومنصات رقمية متكاملة (Front-End & Back-End)، وأصمم مسارات أتمتة شاملة لتقليل العمليات اليدوية. أدمج أدوات الذكاء الاصطناعي التوليدي في الحلول البرمجية لرفع الكفاءة وتسريع اتخاذ القرار — بما يتماشى مع رؤية السعودية 2030 في التحول الرقمي</p>
+    </div>
+    <div class="h-scroll">
+      <div class="h-track" id="hTrack">
+        <p data-i18n="st1">أبني تطبيقات ومنصات رقمية متكاملة الواجهات.</p>
+        <p class="outline" data-i18n="st2">أصمم مسارات أتمتة شاملة عبر n8n.</p>
+        <p data-i18n="st3">أدمج أدوات الذكاء الاصطناعي التوليدي لتسريع الأعمال.</p>
+        <p class="outline" data-i18n="st4">كود نظيف وأداء عالٍ يتماشى مع رؤية 2030.</p>
+        <p data-i18n="st5">أشخّص الأعطال وأحوّل المتطلبات إلى حلول.</p>
       </div>
+    </div>
+    <div class="about-line" aria-hidden="true"></div>
+  </section>
 
-      <div class="about-grid">
-        <div class="about-text">
-          <p class="about-desc">مطور أعمال رقمية متخصص في بناء حلول الذكاء الاصطناعي وأتمتة العمليات لمختلف القطاعات والمؤسسات. أركز على هندسة الأوامر (Prompt Engineering) وتصميم المساعدين الذكيين (AI Agents)، وتطوير منظومات الأتمتة التي تربط الأنظمة وتسهل العمل اليومي، بالإضافة إلى تقديم الدعم الفني والتقني للموظفين والمدراء. أسعى من خلال هذه الحلول إلى حل المشكلات التشغيلية، تقليل التكاليف، وزيادة إنتاجية فرق العمل تماشياً مع مستهدفات التحول الرقمي ورؤية 2030.</p>
+  <!-- مشاريعي -->
+  <section class="works" id="works" aria-label="مشاريعي" data-i18n-aria="worksAria">
+    <div class="works-head reveal">
+      <h2 class="section-subtitle" data-i18n="worksTitle">مشاريعي</h2>
+      <p class="about-bio" data-i18n="worksDesc">من الأفكار إلى الواقع: نماذج من أعمالي</p>
+    </div>
+    <div id="projectsWrap" style="position:relative">
+      <div class="project reveal">
+        <a href="https://dya111.github.io/rer/" target="_blank" rel="noopener" data-cursor-hover>
+          <div class="project-tags"><span class="tag">HTML</span><span class="tag">CSS</span><span class="tag">JS</span></div>
+          <h3 class="project-title project-title-sm" data-i18n="proj1">موقع شركة أعمار وديار العقارية</h3>
+        </a>
+      </div>
+      <div class="project reveal">
+        <a href="https://dya111.github.io/gr/" target="_blank" rel="noopener" data-cursor-hover>
+          <div class="project-tags"><span class="tag">HTML</span><span class="tag">CSS</span></div>
+          <h3 class="project-title project-title-sm" data-i18n="proj2">موقع مجموعة مبادرات المستقبل</h3>
+        </a>
+      </div>
+      <div class="project reveal">
+        <a href="#" data-cursor-hover>
+          <h3 class="project-title"></h3>
+        </a>
+      </div>
+      <div class="project reveal">
+        <a href="#" data-cursor-hover>
+          <h3 class="project-title"></h3>
+        </a>
+      </div>
+      <div class="project reveal">
+        <a href="#" data-cursor-hover>
+          <h3 class="project-title"></h3>
+        </a>
+      </div>
+    </div>
+    <div class="works-bottom"></div>
+  </section>
 
-          <div class="highlights-grid">
-            <div class="highlight-card">
-              <i class="fas fa-microchip highlight-icon"></i>
-              <h4>هندسة الأوامر</h4>
-              <p>Prompt Engineering &amp; LLM</p>
-            </div>
-            <div class="highlight-card">
-              <i class="fas fa-layer-group highlight-icon"></i>
-              <h4>المساعدين الذكيين</h4>
-              <p>AI Agents &amp; Chatbots</p>
-            </div>
-            <div class="highlight-card">
-              <i class="fas fa-cloud highlight-icon"></i>
-              <h4>أتمتة العمليات</h4>
-              <p>Workflows &amp; Integration</p>
-            </div>
-            <div class="highlight-card">
-              <i class="fas fa-code highlight-icon"></i>
-              <h4>الدعم التقني الذكي</h4>
-              <p>Support &amp; Decision Tools</p>
-            </div>
-            <div class="highlight-card">
-              <i class="fas fa-chart-line highlight-icon"></i>
-              <h4>تطوير الأعمال</h4>
-              <p>Business Development &amp; Growth</p>
-            </div>
-          </div>
-        </div>
-
-        <div class="about-image">
-          <div class="image-glow"></div>
-          <div class="image-frame">
-            <img src="./images/my-photo.jpg" alt="عبدالرحمن مشتاق" />
-          </div>
-        </div>
+  <!-- المهارات -->
+  <section class="marquee-sec" id="skills" aria-label="المهارات" data-i18n-aria="skillsAria">
+    <div class="marquee-head reveal"><h2 class="section-subtitle" data-i18n="skillsLabel">مهاراتي</h2>
+      <p class="about-bio" data-i18n="skillsDesc">التقنيات والأدوات التي أستخدمها لتحويل الأفكار إلى واقع</p></div>
+    <div>
+      <div class="marquee-row">
+        <div class="marquee-track left" id="track1"></div>
+      </div>
+      <div class="marquee-row">
+        <div class="marquee-track right" id="track2"></div>
       </div>
     </div>
   </section>
 
-  <!-- ====== Skills ====== -->
-  <section class="section skills" id="skills">
-    <div class="skills-glow"></div>
-    <div class="container">
-      <div class="section-header">
-        <h2 class="section-title">المهارات والخبرات</h2>
-        <p class="section-subtitle">التقنيات والأدوات التي أستخدمها لتحويل الأفكار إلى واقع</p>
-        <div class="section-line"></div>
-      </div>
-
-      <div class="skills-categories">
-        <div class="skill-category-card">
-          <div class="skill-cat-icon"><i class="fas fa-robot"></i></div>
-          <h3>الذكاء الاصطناعي والأتمتة</h3>
-          <ul>
-            <li>Prompt Engineering</li>
-            <li>ChatGPT API</li>
-            <li>AI Agents</li>
-            <li>n8n / Make</li>
-          </ul>
-        </div>
-        <div class="skill-category-card">
-          <div class="skill-cat-icon"><i class="fas fa-code"></i></div>
-          <h3>تطوير الويب</h3>
-          <ul>
-            <li>HTML / CSS</li>
-            <li>JavaScript</li>
-            <li>TypeScript</li>
-            <li>Python / Go</li>
-          </ul>
-        </div>
-        <div class="skill-category-card">
-          <div class="skill-cat-icon"><i class="fas fa-cloud"></i></div>
-          <h3>البنية السحابية والعمليات</h3>
-          <ul>
-            <li>AWS</li>
-            <li>Docker</li>
-            <li>GitHub Actions</li>
-          </ul>
-        </div>
-        <div class="skill-category-card">
-          <div class="skill-cat-icon"><i class="fas fa-file-excel"></i></div>
-          <h3>الأدوات المكتبية والبيانات</h3>
-          <ul>
-            <li>Microsoft Excel</li>
-            <li>Google Sheets</li>
-            <li>Google Workspace</li>
-            <li>Data Analysis</li>
-          </ul>
-        </div>
-        <div class="skill-category-card">
-          <div class="skill-cat-icon"><i class="fas fa-chart-line"></i></div>
-          <h3>تطوير الأعمال</h3>
-          <ul>
-            <li>إدارة المشاريع الرقمية</li>
-            <li>تحليل المبيعات بالذكاء الاصطناعي</li>
-            <li>التسويق الرقمي</li>
-            <li>التصميم</li>
-          </ul>
-        </div>
-      </div>
-
-      <div class="skills-badges">
-        <span class="skill-badge">Prompt Engineering <span class="badge-dots"><span class="dot fill"></span><span class="dot fill"></span><span class="dot fill"></span><span class="dot fill"></span><span class="dot fill"></span></span></span>
-        <span class="skill-badge">ChatGPT API <span class="badge-dots"><span class="dot fill"></span><span class="dot fill"></span><span class="dot fill"></span><span class="dot fill"></span><span class="dot fill"></span></span></span>
-        <span class="skill-badge">AI Agents <span class="badge-dots"><span class="dot fill"></span><span class="dot fill"></span><span class="dot fill"></span><span class="dot fill"></span><span class="dot"></span></span></span>
-        <span class="skill-badge">n8n <span class="badge-dots"><span class="dot fill"></span><span class="dot fill"></span><span class="dot fill"></span><span class="dot fill"></span><span class="dot"></span></span></span>
-        <span class="skill-badge">HTML/CSS <span class="badge-dots"><span class="dot fill"></span><span class="dot fill"></span><span class="dot fill"></span><span class="dot fill"></span><span class="dot fill"></span></span></span>
-        <span class="skill-badge">JavaScript <span class="badge-dots"><span class="dot fill"></span><span class="dot fill"></span><span class="dot fill"></span><span class="dot fill"></span><span class="dot fill"></span></span></span>
-        <span class="skill-badge">TypeScript <span class="badge-dots"><span class="dot fill"></span><span class="dot fill"></span><span class="dot fill"></span><span class="dot fill"></span><span class="dot"></span></span></span>
-        <span class="skill-badge">Python <span class="badge-dots"><span class="dot fill"></span><span class="dot fill"></span><span class="dot fill"></span><span class="dot fill"></span><span class="dot"></span></span></span>
-        <span class="skill-badge">Go <span class="badge-dots"><span class="dot fill"></span><span class="dot fill"></span><span class="dot fill"></span><span class="dot"></span><span class="dot"></span></span></span>
-        <span class="skill-badge">AWS <span class="badge-dots"><span class="dot fill"></span><span class="dot fill"></span><span class="dot fill"></span><span class="dot fill"></span><span class="dot"></span></span></span>
-        <span class="skill-badge">Docker <span class="badge-dots"><span class="dot fill"></span><span class="dot fill"></span><span class="dot fill"></span><span class="dot"></span><span class="dot"></span></span></span>
-        <span class="skill-badge">Microsoft Excel <span class="badge-dots"><span class="dot fill"></span><span class="dot fill"></span><span class="dot fill"></span><span class="dot fill"></span><span class="dot fill"></span></span></span>
-        <span class="skill-badge">Google Sheets <span class="badge-dots"><span class="dot fill"></span><span class="dot fill"></span><span class="dot fill"></span><span class="dot fill"></span><span class="dot fill"></span></span></span>
-        <span class="skill-badge">Google Workspace <span class="badge-dots"><span class="dot fill"></span><span class="dot fill"></span><span class="dot fill"></span><span class="dot fill"></span><span class="dot"></span></span></span>
-        <span class="skill-badge">Data Analysis <span class="badge-dots"><span class="dot fill"></span><span class="dot fill"></span><span class="dot fill"></span><span class="dot fill"></span><span class="dot"></span></span></span>
-        <span class="skill-badge">إدارة مشاريع <span class="badge-dots"><span class="dot fill"></span><span class="dot fill"></span><span class="dot fill"></span><span class="dot fill"></span><span class="dot fill"></span></span></span>
-        <span class="skill-badge">تحليل مبيعات AI <span class="badge-dots"><span class="dot fill"></span><span class="dot fill"></span><span class="dot fill"></span><span class="dot fill"></span><span class="dot"></span></span></span>
-        <span class="skill-badge">التسويق الرقمي <span class="badge-dots"><span class="dot fill"></span><span class="dot fill"></span><span class="dot fill"></span><span class="dot fill"></span><span class="dot"></span></span></span>
-        <span class="skill-badge">التصميم <span class="badge-dots"><span class="dot fill"></span><span class="dot fill"></span><span class="dot fill"></span><span class="dot"></span><span class="dot"></span></span></span>
-      </div>
-    </div>
-  </section>
-
-  <!-- ====== Graphic Design ====== -->
-  <section class="section design" id="design">
-    <div class="container">
-      <div class="section-header">
-        <h2 class="section-title">التصميم الجرافيكي</h2>
-        <p class="section-subtitle">أعمالي الإبداعية في التصميم والهوية البصرية</p>
-        <div class="section-line"></div>
-      </div>
-
-      <div class="design-content">
-        <div class="design-card">
-          <div class="design-card-icon">
-            <i class="fas fa-palette"></i>
-          </div>
-          <h3>معرض الأعمال</h3>
-          <p>مجموعة مختارة من أعمالي في التصميم الجرافيكي تشمل الهوية البصرية، التصميم الرقمي، والمطبوعات.</p>
-          <a href="./images/design-portfolio.pdf" class="btn btn-primary" download="design-portfolio.pdf">
-            <i class="fas fa-download"></i> تحميل معرض الأعمال
-          </a>
-        </div>
-        <div class="design-highlights">
-          <div class="design-highlight-item">
-            <i class="fas fa-pen-nib"></i>
-            <span>تصميم الهويات البصرية</span>
-          </div>
-          <div class="design-highlight-item">
-            <i class="fas fa-image"></i>
-            <span>التصميم الرقمي والمطبوع</span>
-          </div>
-          <div class="design-highlight-item">
-            <i class="fas fa-mobile-alt"></i>
-            <span>تصميم واجهات المستخدم</span>
-          </div>
-          <div class="design-highlight-item">
-            <i class="fas fa-ad"></i>
-            <span>التصاميم التسويقية</span>
+  <!-- التواصل -->
+  <footer class="footer" id="contact" aria-label="التواصل" data-i18n-aria="contactAria">
+    <a class="cta" id="ctaMail" href="mailto:AbdulRahmanmushtaq01@gmail.com"?subject=%D8%B7%D9%84%D8%A8%20%D8%AA%D8%B9%D8%A7%D9%88%D9%86&body=%D9%85%D8%B1%D8%AD%D8%A8%D8%A7%20%D8%B9%D8%A8%D8%AF%D8%A7%D9%84%D8%B1%D8%AD%D9%85%D9%86%D8%8C%20%D8%A7%D9%88%D8%AF%20%D8%A7%D9%84%D8%AA%D8%B9%D8%A7%D9%88%D9%86%20%D9%85%D8%B9%D9%83%20%D9%81%D9%8A%20%D9%85%D8%B4%D8%B1%D9%88%D8%B9" data-cursor-hover>
+      <div class="curtain" aria-hidden="true"></div>
+      <div class="cta-inner">
+        <div class="cta-row">
+          <h2 class="cta-title"><span data-i18n="ctaT1">لنتعاون</span> <span class="italic" data-i18n="ctaT2">معًا</span></h2>
+          <div class="cta-arrow" aria-hidden="true">
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M7 7h10v10"/><path d="M7 17 17 7"/></svg>
           </div>
         </div>
       </div>
-    </div>
-  </section>
-
-  <!-- ====== Contact ====== -->
-  <section class="section contact" id="contact">
-    <div class="contact-glow"></div>
-    <div class="container">
-      <div class="section-header">
-        <h2 class="section-title">تواصل معي</h2>
-        <p class="section-subtitle">هل لديك مشروع أو فكرة؟ دعنا نبني شيئاً عظيماً معاً</p>
-        <div class="section-line"></div>
-      </div>
-
-      <div class="contact-grid">
-        <div class="contact-info">
-          <div class="contact-item">
-            <div class="contact-item-icon"><i class="fas fa-envelope"></i></div>
-            <div>
-              <p class="contact-item-label">البريد الإلكتروني</p>
-              <a href="mailto:a5abood5fd@gmail.com" class="contact-item-value">a5abood5fd@gmail.com</a>
-            </div>
-          </div>
-          <div class="contact-item">
-            <div class="contact-item-icon"><i class="fas fa-phone"></i></div>
-            <div>
-              <p class="contact-item-label">رقم التواصل</p>
-              <a href="tel:+99654364948" class="contact-item-value">+99654364948</a>
-            </div>
-          </div>
-          <div class="contact-item">
-            <div class="contact-item-icon"><i class="fas fa-map-marker-alt"></i></div>
-            <div>
-              <p class="contact-item-label">الموقع</p>
-              <p class="contact-item-value">السعودية - مكة المكرمة</p>
-            </div>
-          </div>
-          <div class="contact-note">
-            <p>متاح حالياً للفرص الاستشارية والمشاريع المستقلة. عادةً ما أرد خلال 24 ساعة.</p>
-          </div>
+    </a>
+    <div class="footer-bar">
+      <div class="footer-row">
+        <div class="time"><span style="margin-inline-end:8px" data-i18n="timeLabel">التوقيت المحلي</span><span class="val" id="localTime">00:00:00.000</span></div>
+        <div class="footer-links">
+          <a href="https://github.com/dya111" target="_blank" rel="noopener" data-cursor-hover>GitHub</a>
+          <a href="https://wa.me/qr/FLTGVORIP6MTG1" target="_blank" rel="noopener" data-cursor-hover>WhatsApp</a>
+          <a href="https://www.linkedin.com/in/%D8%B9%D8%A8%D8%AF%D8%A7%D9%84%D8%B1%D8%AD%D9%85%D9%86-%D9%85%D8%B4%D8%AA%D8%A7%D9%82-688807420" target="_blank" rel="noopener" data-cursor-hover>LinkedIn</a>
         </div>
-
-        <form class="contact-form" id="contactForm" action="https://formsubmit.co/a5abood5fd@gmail.com" method="POST">
-          <input type="hidden" name="_subject" value="رسالة جديدة من موقع البورتفوليو" />
-          <input type="hidden" name="_captcha" value="false" />
-          <input type="hidden" name="_template" value="table" />
-          <input type="hidden" name="_next" value="https://dya111.github.io/my-website/?success=true" />
-          <div class="form-row">
-            <div class="form-group">
-              <label for="name">الاسم</label>
-              <input type="text" id="name" name="name" required placeholder="اسمك الكريم" />
-            </div>
-            <div class="form-group">
-              <label for="email">البريد الإلكتروني</label>
-              <input type="email" id="email" name="email" required placeholder="you@example.com" />
-            </div>
-          </div>
-          <div class="form-group">
-            <label for="subject">الموضوع</label>
-            <input type="text" id="subject" name="subject" required placeholder="عن ماذا تريد التحدث؟" />
-          </div>
-          <div class="form-group">
-            <label for="message">الرسالة</label>
-            <textarea id="message" name="message" rows="5" required placeholder="حدثني عن مشروعك..."></textarea>
-          </div>
-          <button type="submit" class="btn btn-primary">
-            <i class="fas fa-paper-plane"></i> إرسال الرسالة
-          </button>
-        </form>
+        <p class="copy">© <span id="year"></span> <span data-i18n="ownerName">عبدالرحمن مشتاق فياض</span></p>
       </div>
-    </div>
-  </section>
-
-  <!-- ====== Footer ====== -->
-  <footer class="footer">
-    <div class="container footer-inner">
-      <p class="footer-text">
-        &copy; 2026 عبدالرحمن مشتاق
-      </p>
-      <div class="footer-social">
-        <a href="https://github.com/dya111" target="_blank" aria-label="GitHub"><i class="fab fa-github"></i></a>
-        <a href="https://www.linkedin.com/in/%D8%B9%D8%A8%D8%AF%D8%A7%D9%84%D8%B1%D8%AD%D9%85%D9%86-%D9%85%D8%B4%D8%AA%D8%A7%D9%82-688807420/?skipRedirect=true" target="_blank" aria-label="LinkedIn"><i class="fab fa-linkedin-in"></i></a>
-        <a href="mailto:a5abood5fd@gmail.com" aria-label="البريد"><i class="fas fa-envelope"></i></a>
-      </div>
+      <p class="footer-location" data-i18n="location">المملكة العربية السعودية | مكة المكرمة</p>
     </div>
   </footer>
+</main>
 
-  <script src="./script.js"></script>
+<script type="module">
+import * as THREE from 'three';
+
+/* ---------- الهيدر ---------- */
+const header = document.getElementById('siteHeader');
+addEventListener('scroll', () => {
+  header.classList.toggle('scrolled', scrollY > 50);
+  const p = Math.min(scrollY / innerHeight, 1);
+  const inner = document.getElementById('heroInner');
+  inner.style.opacity = String(1 - p * 1.6);
+  inner.style.transform = `scale(${1 - p * 0.2})`;
+}, { passive: true });
+
+/* ---------- التنقل والقائمة ---------- */
+const menuBtn = document.getElementById('menuBtn');
+const mobileMenu = document.getElementById('mobileMenu');
+menuBtn.addEventListener('click', () => {
+  const open = mobileMenu.classList.toggle('open');
+  menuBtn.classList.toggle('open', open);
+  menuBtn.setAttribute('aria-expanded', open ? 'true' : 'false');
+});
+document.querySelectorAll('[data-target]').forEach(el => {
+  el.addEventListener('click', e => {
+    e.preventDefault();
+    mobileMenu.classList.remove('open');
+    menuBtn.classList.remove('open');
+    menuBtn.setAttribute('aria-expanded', 'false');
+    document.querySelector(el.dataset.target)?.scrollIntoView({ behavior: 'smooth' });
+  });
+});
+document.getElementById('logoTop').addEventListener('click', e => {
+  e.preventDefault(); scrollTo({ top: 0, behavior: 'smooth' });
+});
+
+/* ---------- المؤشر ---------- */
+const dot = document.getElementById('cursorDot');
+const ring = document.getElementById('cursorRing');
+let mx = -100, my = -100, dx = -100, dy = -100, rx = -100, ry = -100, hovering = false, visible = false;
+addEventListener('mousemove', e => {
+  mx = e.clientX; my = e.clientY; visible = true;
+  const t = e.target;
+  hovering = !!(t.closest && t.closest('a,button,[data-cursor-hover]'));
+});
+document.addEventListener('mouseleave', () => visible = false);
+(function loop() {
+  dx += (mx - dx) * 0.35; dy += (my - dy) * 0.35;
+  rx += (mx - rx) * 0.18; ry += (my - ry) * 0.18;
+  dot.style.transform = `translate(${dx - 6}px,${dy - 6}px) scale(${hovering ? 0 : 1})`;
+  dot.style.opacity = visible ? 1 : 0;
+  ring.style.transform = `translate(${rx - 24}px,${ry - 24}px) scale(${hovering ? 1 : 0})`;
+  ring.style.opacity = visible ? 1 : 0;
+  dot.style.width = hovering ? '60px' : '12px';
+  dot.style.height = hovering ? '60px' : '12px';
+  requestAnimationFrame(loop);
+})();
+
+/* ---------- الظهور ---------- */
+const io = new IntersectionObserver(es => es.forEach(e => {
+  if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); }
+}), { threshold: 0.1 });
+document.querySelectorAll('.reveal').forEach(el => io.observe(el));
+
+/* ---------- حركة من أنا ---------- */
+const track = document.getElementById('hTrack');
+function aboutShift() {
+  const sec = document.getElementById('about');
+  const r = sec.getBoundingClientRect();
+  const total = r.height + innerHeight;
+  const progress = Math.min(Math.max((innerHeight - r.top) / total, 0), 1);
+  const dirSign = document.documentElement.dir === "rtl" ? 1 : -1;
+  track.style.transform = `translateX(${progress * 100 * dirSign}%)`;
+}
+addEventListener('scroll', aboutShift, { passive: true }); aboutShift();
+
+/* ---------- روابط المشاريع ---------- */
+document.querySelectorAll('.project a').forEach(a => {
+  if (a.getAttribute('href') === '#') a.addEventListener('click', e => e.preventDefault());
+});
+
+/* ---------- المهارات ---------- */
+const tech = ["PYTHON / GO","FASTAPI","JAVASCRIPT","TYPESCRIPT","NODE.JS","HTML / CSS","HTML5","CSS3","REST API","POSTGRESQL","N8N / MAKE","PROMPT ENGINEERING","CHATGPT API","AI AGENTS","AWS","DOCKER","GITHUB ACTIONS","MICROSOFT EXCEL","GOOGLE SHEETS","GOOGLE WORKSPACE","DATA ANALYSIS","OPENCODE","CURSOR","CLAUDE"];
+const concepts = ["تطوير Full-Stack","واجهات أمامية وخلفية","واجهات REST برمجية","أتمتة n8n الشاملة","قواعد PostgreSQL","ذكاء اصطناعي توليدي","نشر Git والسحابة","كود نظيف","تسريع تطوير 40%","تصميم أنظمة خلفية","الذكاء الاصطناعي والأتمتة","تطوير الويب","البنية السحابية والعمليات","الأدوات المكتبية والبيانات"];
+const conceptsEn = ["Full-Stack Development","Frontend & Backend","REST APIs","n8n Automation","PostgreSQL Databases","Generative AI","Git & Cloud Deploy","Clean Code","40% Faster Delivery","Backend Architecture","AI & Automation","Web Development","Cloud & DevOps","Office & Data Tools"];
+const I18N = {
+  ar: {
+    docTitle: "عبدالرحمن مشتاق فياض | معرض الأعمال",
+    docDesc: "مطور برمجيات وحلول رقمية — تطبيقات ومنصات متكاملة وأتمتة وذكاء اصطناعي وفق رؤية السعودية 2030",
+    logo: "معرض الأعمال", navAbout: "من أنا", navWorks: "مشاريعي", navSkills: "المهارات", navContact: "التواصل",
+    status: "مستعد لتنفيذ مشروعك القادم أو الانضمام لفريق عملك",
+    heroTop1: "مطور", heroTop2: "البرمجيات", heroBottom1: "الحلول الرقمية", heroBottom2: "والذكاء الاصطناعي",
+    cvBtn: "تحميل السيرة الذاتية", scroll: "مرر",
+    aboutTitle: "من أنا",
+    bio: "<strong>مطور برمجيات وحلول رقمية | Full-Stack & Automation Developer</strong><br />أبني تطبيقات ومنصات رقمية متكاملة (Front-End & Back-End)، وأصمم مسارات أتمتة شاملة لتقليل العمليات اليدوية. أدمج أدوات الذكاء الاصطناعي التوليدي في الحلول البرمجية لرفع الكفاءة وتسريع اتخاذ القرار — بما يتماشى مع رؤية السعودية 2030 في التحول الرقمي",
+    st1: "أبني تطبيقات ومنصات رقمية متكاملة الواجهات.",
+    st2: "أصمم مسارات أتمتة شاملة عبر n8n.",
+    st3: "أدمج أدوات الذكاء الاصطناعي التوليدي لتسريع الأعمال.",
+    st4: "كود نظيف وأداء عالٍ يتماشى مع رؤية 2030.",
+    st5: "أشخّص الأعطال وأحوّل المتطلبات إلى حلول.",
+    worksTitle: "مشاريعي", worksDesc: "من الأفكار إلى الواقع: نماذج من أعمالي",
+    proj1: "موقع شركة أعمار وديار العقارية", proj2: "موقع مجموعة مبادرات المستقبل",
+    skillsLabel: "مهاراتي", skillsDesc: "التقنيات والأدوات التي أستخدمها لتحويل الأفكار إلى واقع",
+    ctaT1: "لنتعاون", ctaT2: "معًا", timeLabel: "التوقيت المحلي", location: "المملكة العربية السعودية | مكة المكرمة",
+    ownerName: "عبدالرحمن مشتاق فياض", menuAria: "فتح القائمة",
+    mailtoSub: "طلب تعاون", mailtoBody: "مرحبا عبدالرحمن، اود التعاون معك في مشروع",
+    navAria: "التنقل الرئيسي", mobAria: "قائمة الجوال", heroAria: "المقدمة",
+    aboutAria: "من أنا", worksAria: "مشاريعي", skillsAria: "المهارات", contactAria: "التواصل"
+  },
+  en: {
+    docTitle: "Abdulrahman Mushtaq | Portfolio",
+    docDesc: "Software & digital solutions developer — integrated apps, automation and AI aligned with Saudi Vision 2030",
+    logo: "Portfolio", navAbout: "About", navWorks: "Works", navSkills: "Skills", navContact: "Contact",
+    status: "Ready to build your next project or join your team",
+    heroTop1: "Software", heroTop2: "Developer", heroBottom1: "Digital Solutions", heroBottom2: "& AI",
+    cvBtn: "Download CV", scroll: "Scroll",
+    aboutTitle: "About Me",
+    bio: "<strong>Software & Digital Solutions Developer | Full-Stack & Automation Developer</strong><br />I build integrated apps and digital platforms (Front-End & Back-End), and design comprehensive automation workflows to reduce manual operations. I integrate generative AI tools into software solutions to boost efficiency and speed up decision-making — aligned with Saudi Vision 2030 for digital transformation",
+    st1: "I build fully integrated apps and digital platforms.",
+    st2: "I design end-to-end automation workflows with n8n.",
+    st3: "I integrate generative AI tools to accelerate business.",
+    st4: "Clean code and high performance aligned with Vision 2030.",
+    st5: "I diagnose faults and turn requirements into solutions.",
+    worksTitle: "My Works", worksDesc: "From ideas to reality: samples of my work",
+    proj1: "Amar & Diar Real Estate Website", proj2: "Future Initiatives Group Website",
+    skillsLabel: "My Skills", skillsDesc: "The technologies and tools I use to turn ideas into reality",
+    ctaT1: "Let's Collaborate", ctaT2: "Together", timeLabel: "Local Time", location: "Saudi Arabia | Makkah",
+    ownerName: "Abdulrahman Mushtaq", menuAria: "Open menu",
+    mailtoSub: "Collaboration Request", mailtoBody: "Hello Abdulrahman, I would like to collaborate with you on a project",
+    navAria: "Main navigation", mobAria: "Mobile menu", heroAria: "Introduction",
+    aboutAria: "About Me", worksAria: "My Works", skillsAria: "Skills", contactAria: "Contact"
+  }
+};
+let lang = "ar";
+try { lang = localStorage.getItem("site-lang") || "ar"; } catch (e) {}
+function fillMarquee() {
+  fill("track1", tech);
+  fill("track2", lang === "ar" ? concepts : conceptsEn);
+}
+function setLang(l) {
+  lang = (l === "en") ? "en" : "ar";
+  try { localStorage.setItem("site-lang", lang); } catch (e) {}
+  document.documentElement.lang = lang;
+  document.documentElement.dir = lang === "ar" ? "rtl" : "ltr";
+  document.querySelectorAll("[data-i18n]").forEach(el => {
+    const v = I18N[lang][el.dataset.i18n];
+    if (v !== undefined) el.textContent = v;
+  });
+  document.querySelectorAll("[data-i18n-html]").forEach(el => {
+    const v = I18N[lang][el.dataset.i18nHtml];
+    if (v !== undefined) el.innerHTML = v;
+  });
+  document.querySelectorAll("[data-i18n-aria]").forEach(el => {
+    const v = I18N[lang][el.dataset.i18nAria];
+    if (v !== undefined) el.setAttribute("aria-label", v);
+  });
+  document.title = I18N[lang].docTitle;
+  document.querySelector('meta[name="description"]').setAttribute("content", I18N[lang].docDesc);
+  document.getElementById("ctaMail").href = "mailto:AbdulRahmanmushtaq01@gmail.com?subject=" + encodeURIComponent(I18N[lang].mailtoSub) + "&body=" + encodeURIComponent(I18N[lang].mailtoBody);
+  const toggle = document.getElementById("langToggle");
+  toggle.textContent = lang === "ar" ? "EN" : "عربي";
+  toggle.setAttribute("aria-label", lang === "ar" ? "Switch to English" : "التبديل إلى العربية");
+  fillMarquee();
+  aboutShift();
+}
+document.getElementById("langToggle").addEventListener("click", () => {
+  setLang(lang === "ar" ? "en" : "ar");
+});
+function fill(id, items, latin) {
+  const el = document.getElementById(id);
+  const four = [...items, ...items, ...items, ...items];
+  el.innerHTML = four.map(t => {
+    const isLatin = /^[A-Z0-9.\s\/\-+]+$/.test(t);
+    return `<span class="marquee-item${isLatin ? ' latin' : ''}">${t}<span class="dot-sep">•</span></span>`;
+  }).join('');
+}
+setLang(lang);
+
+/* ---------- الساعة ---------- */
+const timeEl = document.getElementById('localTime');
+document.getElementById('year').textContent = new Date().getFullYear();
+function tick() {
+  const n = new Date();
+  const p = (v, l = 2) => String(v).padStart(l, '0');
+  timeEl.textContent = `${p(n.getHours())}:${p(n.getMinutes())}:${p(n.getSeconds())}.${p(n.getMilliseconds(), 3)}`;
+}
+setInterval(tick, 10); tick();
+
+/* ---------- الكرة ---------- */
+try {
+  const canvas = document.getElementById('sphereCanvas');
+  const renderer = new THREE.WebGLRenderer({ canvas, antialias: true, alpha: true });
+  renderer.setPixelRatio(Math.min(devicePixelRatio, 2));
+  const scene = new THREE.Scene();
+  const camera = new THREE.PerspectiveCamera(45, 1, 0.1, 100);
+  camera.position.set(0, 0, 5);
+  const uniforms = { uTime: { value: 0 }, uMouse: { value: [0, 0] } };
+  const vertexShader = `
+    uniform float uTime; varying vec2 vUv; varying float vDisplacement;
+    vec3 mod289(vec3 x){return x-floor(x*(1.0/289.0))*289.0;}
+    vec4 mod289(vec4 x){return x-floor(x*(1.0/289.0))*289.0;}
+    vec4 permute(vec4 x){return mod289(((x*34.0)+1.0)*x);}
+    vec4 taylorInvSqrt(vec4 r){return 1.79284291400159-0.85373472095314*r;}
+    float snoise(vec3 v){
+      const vec2 C=vec2(1.0/6.0,1.0/3.0); const vec4 D=vec4(0.0,0.5,1.0,2.0);
+      vec3 i=floor(v+dot(v,C.yyy)); vec3 x0=v-i+dot(i,C.xxx);
+      vec3 g=step(x0.yzx,x0.xyz); vec3 l=1.0-g;
+      vec3 i1=min(g.xyz,l.zxy); vec3 i2=max(g.xyz,l.zxy);
+      vec3 x1=x0-i1+C.xxx; vec3 x2=x0-i2+C.yyy; vec3 x3=x0-D.yyy;
+      i=mod289(i);
+      vec4 p=permute(permute(permute(i.z+vec4(0.0,i1.z,i2.z,1.0))+i.y+vec4(0.0,i1.y,i2.y,1.0))+i.x+vec4(0.0,i1.x,i2.x,1.0));
+      float n_=0.142857142857; vec3 ns=n_*D.wyz-D.xzx;
+      vec4 j=p-49.0*floor(p*ns.z*ns.z);
+      vec4 x_=floor(j*ns.z); vec4 y_=floor(j-7.0*x_);
+      vec4 x=x_*ns.x+ns.yyyy; vec4 y=y_*ns.x+ns.yyyy;
+      vec4 h=1.0-abs(x)-abs(y);
+      vec4 b0=vec4(x.xy,y.xy); vec4 b1=vec4(x.zw,y.zw);
+      vec4 s0=floor(b0)*2.0+1.0; vec4 s1=floor(b1)*2.0+1.0;
+      vec4 sh=-step(h,vec4(0.0));
+      vec4 a0=b0.xzyw+s0.xzyw*sh.xxyy; vec4 a1=b1.xzyw+s1.xzyw*sh.zzww;
+      vec3 p0=vec3(a0.xy,h.x); vec3 p1=vec3(a0.zw,h.y);
+      vec3 p2=vec3(a1.xy,h.z); vec3 p3=vec3(a1.zw,h.w);
+      vec4 norm=taylorInvSqrt(vec4(dot(p0,p0),dot(p1,p1),dot(p2,p2),dot(p3,p3)));
+      p0*=norm.x;p1*=norm.y;p2*=norm.z;p3*=norm.w;
+      vec4 m=max(0.6-vec4(dot(x0,x0),dot(x1,x1),dot(x2,x2),dot(x3,x3)),0.0);
+      m=m*m; return 42.0*dot(m*m,vec4(dot(p0,x0),dot(p1,x1),dot(p2,x2),dot(p3,x3)));
+    }
+    void main(){
+      vUv=uv;
+      float noise=snoise(position*1.5+uTime*0.15);
+      float displacement=noise*0.15; vDisplacement=displacement;
+      vec3 newPosition=position+normal*displacement;
+      gl_Position=projectionMatrix*modelViewMatrix*vec4(newPosition,1.0);
+    }`;
+  const fragmentShader = `
+    varying vec2 vUv; varying float vDisplacement;
+    void main(){
+      float intensity=0.3+vDisplacement*2.0;
+      vec3 color=vec3(intensity);
+      float line=smoothstep(0.0,0.02,abs(fract(vUv.x*20.0)-0.5));
+      line*=smoothstep(0.0,0.02,abs(fract(vUv.y*20.0)-0.5));
+      gl_FragColor=vec4(color*(1.0-line*0.5),0.6);
+    }`;
+  const mat = new THREE.ShaderMaterial({ vertexShader, fragmentShader, uniforms, transparent: true, wireframe: true });
+  const mesh = new THREE.Mesh(new THREE.IcosahedronGeometry(1.8, 32), mat);
+  scene.add(mesh);
+  scene.add(new THREE.AmbientLight(0xffffff, 0.5));
+  let px = 0, py = 0;
+  addEventListener('pointermove', e => {
+    px = (e.clientX / innerWidth) * 2 - 1;
+    py = -(e.clientY / innerHeight) * 2 + 1;
+  });
+  function resize() {
+    const w = canvas.parentElement.clientWidth, h = canvas.parentElement.clientHeight;
+    renderer.setSize(w, h, false);
+    camera.aspect = w / h; camera.updateProjectionMatrix();
+  }
+  addEventListener('resize', resize); resize();
+  document.getElementById('sphereFallback').style.display = 'none';
+  const clock = new THREE.Clock();
+  (function animate() {
+    const d = clock.getDelta();
+    uniforms.uTime.value += d;
+    uniforms.uMouse.value = [px, py];
+    mesh.rotation.y += d * 0.05;
+    mesh.rotation.x += (py * 0.2 - mesh.rotation.x) * 0.05;
+    mesh.rotation.z += (px * 0.2 - mesh.rotation.z) * 0.05;
+    renderer.render(scene, camera);
+    requestAnimationFrame(animate);
+  })();
+} catch (err) {}
+</script>
 </body>
 </html>
