@@ -159,10 +159,9 @@ img{display:block;max-width:100%}
 .hero-title .italic{font-style:italic}
 /* RTL mirror: الأصل top-left / bottom-right → هنا top-right / bottom-left */
 [dir="rtl"] .hero-top{text-align:start}
-[dir="rtl"] .hero-bottom{align-self:flex-end;text-align:end}
+[dir="rtl"] .hero-bottom{align-self:flex-end;text-align:left}
 .hero-top{animation:rise 1s .2s cubic-bezier(.25,.46,.45,.94) both}
 .hero-bottom{align-self:flex-end;text-align:right}
-[dir="rtl"] .hero-bottom{text-align:left}
 @keyframes rise{from{opacity:0;transform:translateY(40px)}to{opacity:1;transform:translateY(0)}}
 .hero-center{
   position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);z-index:20;
@@ -170,7 +169,7 @@ img{display:block;max-width:100%}
 }
 @keyframes pop{from{opacity:0;transform:translate(-50%,-50%) scale(.8)}to{opacity:1;transform:translate(-50%,-50%) scale(1)}}
 .btn-init{
-  position:relative;padding:16px 40px;border:1px solid rgba(255,255,255,.2);
+  display:inline-block;position:relative;padding:16px 40px;border:1px solid rgba(255,255,255,.2);
   border-radius:999px;font-family:var(--font-mono);font-size:15px;
   letter-spacing:.1em;color:#fff;white-space:nowrap;
   background:transparent;-webkit-backdrop-filter:blur(4px);backdrop-filter:blur(4px);
@@ -208,7 +207,7 @@ img{display:block;max-width:100%}
 @media(min-width:768px){.about-bio{font-size:17px}}
 .about-bio strong{color:var(--foreground);font-weight:400}
 .h-scroll{position:relative;display:flex;align-items:center;overflow:hidden;height:96px;margin-top:24px;direction:ltr}
-.h-track{display:flex;gap:64px;padding:0 32px;white-space:nowrap;will-change:transform;direction:rtl}
+.h-track{display:flex;gap:64px;padding:0 32px;white-space:nowrap;will-change:transform;direction:rtl;width:max-content;animation:marqueeLeft 40s linear infinite}
 @media(min-width:768px){.h-track{gap:96px;padding:0 48px}}
 .h-track p{font-weight:400;letter-spacing:0;font-size:32px;color:rgba(255,255,255,.9);line-height:1.8}
 @media(min-width:768px){.h-track p{font-size:56px}}
@@ -317,6 +316,7 @@ img{display:block;max-width:100%}
 }
 
 /* ============ LTR (English mode) ============ */
+[dir="ltr"] body{text-transform:uppercase}
 [dir="ltr"] .cta-arrow{transform:none}
 [dir="ltr"] .cta:hover .cta-arrow{transform:rotate(45deg)}
 [dir="ltr"] .marquee-item{direction:ltr}
